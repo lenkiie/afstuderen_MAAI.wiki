@@ -1,0 +1,5 @@
+- totaal overzicht
+- detectie model
+- pre_processing
+- ocr
+- gnn
