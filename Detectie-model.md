@@ -1,0 +1,1 @@
+Detectie model trainen
