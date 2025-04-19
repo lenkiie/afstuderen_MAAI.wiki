@@ -95,7 +95,7 @@ Binarisatie wordt toegepast om de afbeelding te vereenvoudigen tot zwart-wit, wa
 * Mask heeft ook de zwakkere structuren met lagere intensiteit. Dit neemt ook meer ruis met zich mee.
 * Via morfologische reconstructie wordt het marker-gebied binnen de grenzen van het mask uitgebreid, zodat het object volledig maar zonder extra ruis worden terug gevuld.
 
-Er zijn veel verschillende operaties uitgevoerd op de marker en masker. Alle tussenstappen binnen het binarisatie proces zijn hier te vinden.
+Er zijn veel verschillende operaties uitgevoerd op de marker en masker. Alle tussenstappen binnen het binarisatie proces zijn [hier](https://github.com/lenkiie/afstuderen_MAAI/wiki/Binarisatie)te vinden.
 
 ### Resultaten
 1. ![image](https://github.com/user-attachments/assets/1bb80798-5e08-480b-a86c-576b677e60aa)
