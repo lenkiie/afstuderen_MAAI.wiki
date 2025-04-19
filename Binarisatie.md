@@ -6,6 +6,8 @@ Het binair maken van de afbeelding bestaat uit meerdere stappen. Die worden hier
   - Deze achtergrond wordt afgetrokken van het originele beeld.
   - Het resultaat wordt genormaliseerd naar het bereik 0–255.
 
+***
+
 ---
 
 ### **2. Bereken thresholds**
@@ -64,3 +66,5 @@ Het binair maken van de afbeelding bestaat uit meerdere stappen. Die worden hier
 - Alle tussenstappen worden getoond met `matplotlib` om het effect van filtering, reconstructie en binarisatie inzichtelijk te maken.
 
 ---
+
+
