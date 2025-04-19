@@ -19,9 +19,8 @@ De uiteindelijke dataset omvat 1442 foto’s. Alle bounding boxes zijn één voo
 
 # Trainingsproces
 
-# Bronnen:
+# Bronnen
 
- 
 [1] @misc{
                             meterread_dataset,
                             title = { MeterRead Dataset },
