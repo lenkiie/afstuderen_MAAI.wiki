@@ -11,7 +11,7 @@ In een guide van Roboflow wordt aanbevolen om backgroud images toe te voegen om 
 De uiteindelijke dataset omvat 1442 foto’s. Alle bounding boxes zijn één voor één gecontroleerd om de nauwkeurigheid te waarborgen.
 
 
-
+ccc
 
 
  
