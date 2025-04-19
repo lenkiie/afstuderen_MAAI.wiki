@@ -17,6 +17,8 @@ Het uiteindelijke gedetecteerde display moet door een pre-proces pipeline, zodat
 ![image](https://github.com/user-attachments/assets/057fd905-6d80-4840-acec-d1f4ccc05ba6)
 
 
+***
+
 ## 1) Detectie display croppen
 Het Yolo model geeft alleen een bounding box om het display op de volledig foto. Om verder te werken moet het display hieruit gecropt worden. 
 
