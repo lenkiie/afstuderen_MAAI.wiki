@@ -17,9 +17,9 @@ Bij het handmatig annoteren van de UFPR-AMR dataset viel op dat de foto’s alle
 In een guide van Roboflow wordt aanbevolen om backgroud images toe te voegen om het aantal False Positives te verminderen. Er wordt aanbevolen 0-10% toe te voegen [3]. Het is belangrijk dat de background images wel enigszins aansluiten bij het project. Dus niet foto’s van stranden of dieren. Er is gekozen om foto’s van meter kasten toe te voegen vanuit de Roboflow dataset: ‘Wired 3-Pole MCB Computer Vision Project’ [4]. Er zijn in totaal 22 foto’s geselecteerd die gebruikt worden als achetrgrond images en dus geen annotatie hebben. De afbeeldingen zijn zorgvuldig geselecteerd om er zeker van te zijn dat er echt geen meterstanden op te zien zijn. 
 De uiteindelijke dataset omvat 1442 foto’s. Alle bounding boxes zijn één voor één gecontroleerd om de nauwkeurigheid te waarborgen.
 
+# Trainingsproces
 
-ccc
-
+# Bronnen:
 
  
 [1] @misc{
