@@ -19,7 +19,7 @@ Het uiteindelijke gedetecteerde display moet door een pre-proces pipeline, zodat
 
 ---
 
-## 1) Detectie display croppen
+### 1. Detectie display croppen
 Het Yolo model geeft alleen een bounding box om het display op de volledig foto. Om verder te werken moet het display hieruit gecropt worden. 
 
 ### Resultaten 
@@ -30,7 +30,7 @@ Het Yolo model geeft alleen een bounding box om het display op de volledig foto.
 
 ---
 
-## 2) Rotatie
+### 2. Rotatie
 Zoals te zien in afbeelding 1 en 3 zijn de displays erg gedraaid. dit wordt gecorrigeerd. Eerst worden met Canny edge detection de randen in het beeld gedetecteerd. Daarna wordt met de Hough Line Transform gezocht naar rechte lijnen. Van de gevonden lijnen worden alleen de bijna horizontale lijnen (rond 90 graden) gebruikt om de rotatiehoek te schatten. De gemiddelde afwijking van de 'bijna' horizontale lijnen ten opzichte van 90 graden wordt gebruikt als rotatiehoek. Met deze hoek wordt het beeld vervolgens gedraaid met een affine transformatie, zodat het display wordt rechtgezet.
 
 ### Resultaten
@@ -41,7 +41,7 @@ Zoals te zien in afbeelding 1 en 3 zijn de displays erg gedraaid. dit wordt geco
 
 ---
 
-## 3) Grijswaarde
+### 3. Grijswaarde
 Voor het toepassen van CLAHE (Contrast Limited Adaptive Histogram Equalization) in de volgende stap, wordt de afbeelding eerst omgezet naar grijswaarden. CLAHE werkt namelijk alleen op één kanaal en is bedoeld om lokaal contrast in zwart-witbeelden te verbeteren. 
 
 ### Resultaten
@@ -52,7 +52,7 @@ Voor het toepassen van CLAHE (Contrast Limited Adaptive Histogram Equalization) 
 
 ---
 
-## 4) CLAHE 
+### 4. CLAHE 
 In deze stap wordt CLAHE toegepast om het contrast van de grijswaardenafbeelding te verbeteren. clipLimit=3.0 de maximale versterking van het contrast beperkt om oververzadiging van lichte of donkere gebieden te voorkomen. tileGridSize=(8,8) betekent dat de afbeelding wordt opgedeeld in een raster van 8 bij 8 blokken. In elk blok wordt afzonderlijk histogram equalization toegepast, waardoor het contrast lokaal wordt aangepast.
 
 ### Resultaten
@@ -63,7 +63,7 @@ In deze stap wordt CLAHE toegepast om het contrast van de grijswaardenafbeelding
 
 ---
 
-## 5) Bijsnijden
+### 5. Bijsnijden
 De functie smart_trim wordt toegepast vóór de binarisatie om storende witte randen rond de afbeelding te verwijderen. Zulke randen kunnen bij het binariseren als belangrijke structuren worden geselecteerd, wat leidt tot fouten of extra ruis in de uiteindelijke verwerking. De functie smart_trim verwijdert deze witte randen:
 1. Met de threshold-waarde (bijv. 100) worden pixels als "wit" beschouwd als hun intensiteit daarboven ligt.
 2. De buitenste rijen en kolommen worden geanalyseerd tot een maximumafstand (max_trim).
@@ -78,7 +78,7 @@ De functie smart_trim wordt toegepast vóór de binarisatie om storende witte ra
 
 ---
 
-## 6) Normaliseren
+### 6. Normaliseren
 Door de hoogte te normaliseren, krijgen alle afbeeldingen consistente afmetingen. Dit maakt de verdere verwerking uniform en voorkomt dat schaalverschillen invloed hebben op drempelwaardes bij de binarisatie.
 
 ### Resultaten
@@ -89,7 +89,7 @@ Door de hoogte te normaliseren, krijgen alle afbeeldingen consistente afmetingen
 
 ---
 
-## 7) Binarisatie 
+### 7. Binarisatie 
 Binarisatie wordt toegepast om de afbeelding te vereenvoudigen tot zwart-wit, waardoor de structuren duidelijker worden. Dit is belangrijk voor het segmenteren van contouren van cijfers. Er is gebruik gemaakt van een 2-staps binarisatiemethode gebaseerd op Sauvola's algoritme omdat deze robuust is voor beelden met veel ruis en laag contrast. Deze methode is besproken door Song et all. Deze aanpak vermindert over-segmentatie en behoudt de structuur en volledigheid van objecten, wat belangrijk is voor een correcte contourdetectie en verdere analyses. Daarnaast is de methode effectiever dan andere technieken zoals Otsu, Canny en standaard Sauvola​. Het werkt als volgt:
 * Marker selecteert de sterke, duidelijk herkenbare delen van het object. 'dit zijn zeker cijfers'
 * Mask heeft ook de zwakkere structuren met lagere intensiteit. Dit neemt ook meer ruis met zich mee.
