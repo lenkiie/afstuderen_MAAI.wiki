@@ -1,4 +1,4 @@
-- totaal overzicht
+- [Volledig overzicht ](https://github.com/lenkiie/afstuderen_MAAI/wiki/Volledig-overzicht)
 - [detectie model](https://github.com/lenkiie/afstuderen_MAAI/wiki/Detectie-model)
 - pre_processing
 - ocr
