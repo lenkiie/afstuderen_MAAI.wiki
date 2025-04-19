@@ -18,6 +18,9 @@ In een guide van Roboflow wordt aanbevolen om backgroud images toe te voegen om 
 De uiteindelijke dataset omvat 1442 foto’s. Alle bounding boxes zijn één voor één gecontroleerd om de nauwkeurigheid te waarborgen.
 
 # Trainingsproces
+Het detectie model is het Yolo11nano model. Het model is getraind via Ultralitics. Er zijn verschillende input sizes geprobeerd om de prestaties en efficiëntie te evalueren.  Dit wordt nog verder uitgewerkt. Prestatie kan beter en tijd (ms) word getest op de Raspberry pi zelf.
+
+![image](https://github.com/user-attachments/assets/2780c4db-3a42-4810-a2f4-73d4f5c73ebd)
 
 # Bronnen
 
