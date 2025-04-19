@@ -28,3 +28,10 @@ Starten met het detectie model:
 * YOLO modellen trainen. nano en experimenten met image_size, TFlight en pruning.
 
 # week 6 (15)
+* YOLO model verder trainen en omzetten naar TFlight.
+* In VSC zetten en inladen.
+
+# week 7 (16)
+* Preprocessing pipeline maken.
+* Veel problemen die zich gingen opstapelen. 
+
