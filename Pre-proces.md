@@ -17,7 +17,7 @@ Het uiteindelijke gedetecteerde display moet door een pre-proces pipeline, zodat
 ![image](https://github.com/user-attachments/assets/057fd905-6d80-4840-acec-d1f4ccc05ba6)
 
 
-***
+---
 
 ## 1) Detectie display croppen
 Het Yolo model geeft alleen een bounding box om het display op de volledig foto. Om verder te werken moet het display hieruit gecropt worden. 
@@ -28,6 +28,8 @@ Het Yolo model geeft alleen een bounding box om het display op de volledig foto.
 3. ![image](https://github.com/user-attachments/assets/5e4d16cd-cc31-4e5b-9379-8f124951a02d)
 4. ![image](https://github.com/user-attachments/assets/a2dc002a-eed5-4fa6-b0f6-f0ac07c71388)
 
+---
+
 ## 2) Rotatie
 Zoals te zien in afbeelding 1 en 3 zijn de displays erg gedraaid. dit wordt gecorrigeerd. Eerst worden met Canny edge detection de randen in het beeld gedetecteerd. Daarna wordt met de Hough Line Transform gezocht naar rechte lijnen. Van de gevonden lijnen worden alleen de bijna horizontale lijnen (rond 90 graden) gebruikt om de rotatiehoek te schatten. De gemiddelde afwijking van de 'bijna' horizontale lijnen ten opzichte van 90 graden wordt gebruikt als rotatiehoek. Met deze hoek wordt het beeld vervolgens gedraaid met een affine transformatie, zodat het display wordt rechtgezet.
 
@@ -37,6 +39,7 @@ Zoals te zien in afbeelding 1 en 3 zijn de displays erg gedraaid. dit wordt geco
 3. ![image](https://github.com/user-attachments/assets/05373e32-bfe2-481d-9e46-adaa78700ff3)
 4. ![image](https://github.com/user-attachments/assets/54238989-95c0-4ecc-9e63-28332048e003)
 
+---
 
 ## 3) Grijswaarde
 Voor het toepassen van CLAHE (Contrast Limited Adaptive Histogram Equalization) in de volgende stap, wordt de afbeelding eerst omgezet naar grijswaarden. CLAHE werkt namelijk alleen op één kanaal en is bedoeld om lokaal contrast in zwart-witbeelden te verbeteren. 
@@ -47,6 +50,7 @@ Voor het toepassen van CLAHE (Contrast Limited Adaptive Histogram Equalization) 
 3. ![image](https://github.com/user-attachments/assets/e90315b7-25d3-4ddd-8e19-6ca802ef0204)
 4. ![image](https://github.com/user-attachments/assets/2caec25d-4d83-49f1-8aba-935178faf242)
 
+---
 
 ## 4) CLAHE 
 In deze stap wordt CLAHE toegepast om het contrast van de grijswaardenafbeelding te verbeteren. clipLimit=3.0 de maximale versterking van het contrast beperkt om oververzadiging van lichte of donkere gebieden te voorkomen. tileGridSize=(8,8) betekent dat de afbeelding wordt opgedeeld in een raster van 8 bij 8 blokken. In elk blok wordt afzonderlijk histogram equalization toegepast, waardoor het contrast lokaal wordt aangepast.
@@ -57,6 +61,7 @@ In deze stap wordt CLAHE toegepast om het contrast van de grijswaardenafbeelding
 3. ![image](https://github.com/user-attachments/assets/bedf2cf5-d8c3-4989-bba7-48c1b63c4686)
 4. ![image](https://github.com/user-attachments/assets/a68bb7f2-e3b7-4389-80c0-5ea3cee500ea)
 
+---
 
 ## 5) Bijsnijden
 De functie smart_trim wordt toegepast vóór de binarisatie om storende witte randen rond de afbeelding te verwijderen. Zulke randen kunnen bij het binariseren als belangrijke structuren worden geselecteerd, wat leidt tot fouten of extra ruis in de uiteindelijke verwerking. De functie smart_trim verwijdert deze witte randen:
@@ -71,6 +76,7 @@ De functie smart_trim wordt toegepast vóór de binarisatie om storende witte ra
 3. ![image](https://github.com/user-attachments/assets/e81ef82a-0276-46d9-8174-6f2475cd4df6)
 4. ![image](https://github.com/user-attachments/assets/e48059b4-5504-4148-921d-360b22175c23)
 
+---
 
 ## 6) Normaliseren
 Door de hoogte te normaliseren, krijgen alle afbeeldingen consistente afmetingen. Dit maakt de verdere verwerking uniform en voorkomt dat schaalverschillen invloed hebben op drempelwaardes bij de binarisatie.
@@ -80,6 +86,8 @@ Door de hoogte te normaliseren, krijgen alle afbeeldingen consistente afmetingen
 2. ![image](https://github.com/user-attachments/assets/cb317532-b350-45f8-a214-3ac99a392fa9)
 3. ![image](https://github.com/user-attachments/assets/5c704c82-142e-4cbb-ac31-ed14e03d999d)
 4. ![image](https://github.com/user-attachments/assets/7963f100-8eee-4e3b-8ef6-d90d5ebceac7)
+
+---
 
 ## 7) Binarisatie 
 Binarisatie wordt toegepast om de afbeelding te vereenvoudigen tot zwart-wit, waardoor de structuren duidelijker worden. Dit is belangrijk voor het segmenteren van contouren van cijfers. Er is gebruik gemaakt van een 2-staps binarisatiemethode gebaseerd op Sauvola's algoritme omdat deze robuust is voor beelden met veel ruis en laag contrast. Deze methode is besproken door Song et all. Deze aanpak vermindert over-segmentatie en behoudt de structuur en volledigheid van objecten, wat belangrijk is voor een correcte contourdetectie en verdere analyses. Daarnaast is de methode effectiever dan andere technieken zoals Otsu, Canny en standaard Sauvola​. Het werkt als volgt:
