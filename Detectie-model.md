@@ -27,8 +27,8 @@ ccc
                             year = { 2023 },
                             month = { mar },
                             note = { visited on 2025-04-02 },
-                            }
-\n
+                            }\n
+
 [2] @misc{
                             amr-rad-data_dataset,
                             title = { AMR-RAD-DATA Dataset },
@@ -41,10 +41,10 @@ ccc
                             year = { 2024 },
                             month = { oct },
                             note = { visited on 2025-04-03 },
-                            }
-\n
-[3] https://docs.ultralytics.com/yolov5/tutorials/tips_for_best_training_results/?utm_source=chatgpt.com
-\n
+                            }\n
+
+[3] https://docs.ultralytics.com/yolov5/tutorials/tips_for_best_training_results/?utm_source=chatgpt.com\n
+
 [4] @misc{
                             wired-3-pole-mcb_dataset,
                             title = { Wired 3-Pole MCB Dataset },
