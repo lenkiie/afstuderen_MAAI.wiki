@@ -3,3 +3,5 @@ Het uiteindelijke gedetecteerde display moet door een pre-proces pipeline, zodat
 ![image](https://github.com/user-attachments/assets/0ce203f5-439a-4d52-8e7b-ba86f84dcf10)
 ![image](https://github.com/user-attachments/assets/b1f4e82b-18af-4a20-987d-e84e2e35bd8a)
 ![image](https://github.com/user-attachments/assets/e681943c-085d-4086-bd69-75c9402ed678)
+
+## 1) Detectie display croppen
