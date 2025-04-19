@@ -4,9 +4,9 @@ Het uiteindelijke gedetecteerde display moet door een pre-proces pipeline, zodat
 
 ![image](https://github.com/user-attachments/assets/255beb92-380d-4931-8c1d-8222200cdf11)
 
-2. '100x' boven de meter staan.
+2. '10x' boven de meter staan en vaag beeld.
 
-![image](https://github.com/user-attachments/assets/da0d477b-2aae-43cf-b464-a3e1b23204de)
+![image](https://github.com/user-attachments/assets/13982287-82c5-42c6-abab-d6e5c5a355dc)
 
 3. Grote rotatie en schaduw.
 
@@ -22,7 +22,7 @@ Het Yolo model geeft alleen een bounding box om het display op de volledig foto.
 
 ### Resultaten 
 1. ![image](https://github.com/user-attachments/assets/532fcc05-9af1-4399-a34a-91fef2b3c3d4)
-2. ![image](https://github.com/user-attachments/assets/4e45fdc3-1952-4797-ad9f-d98dae79cf19)
+2. ![image](https://github.com/user-attachments/assets/f9e4a5d8-aa49-4ef7-889d-d24f336afcaf)
 3. ![image](https://github.com/user-attachments/assets/5e4d16cd-cc31-4e5b-9379-8f124951a02d)
 4. ![image](https://github.com/user-attachments/assets/a2dc002a-eed5-4fa6-b0f6-f0ac07c71388)
 
@@ -31,7 +31,7 @@ Zoals te zien in afbeelding 1 en 3 zijn de displays erg gedraaid. dit wordt geco
 
 ### Resultaten
 1. ![image](https://github.com/user-attachments/assets/8413a37a-c549-4827-9d4a-225c3ba30848)
-2. ![image](https://github.com/user-attachments/assets/36383ce1-c699-4a47-91d5-2eb5ba358dd7)
+2. ![image](https://github.com/user-attachments/assets/5edbf07e-febc-4f5a-be68-16e5f82c4038)
 3. ![image](https://github.com/user-attachments/assets/05373e32-bfe2-481d-9e46-adaa78700ff3)
 4. ![image](https://github.com/user-attachments/assets/54238989-95c0-4ecc-9e63-28332048e003)
 
@@ -41,7 +41,7 @@ Voor het toepassen van CLAHE (Contrast Limited Adaptive Histogram Equalization) 
 
 ### Resultaten
 1. ![image](https://github.com/user-attachments/assets/07f1dda6-d1dd-4007-8512-28ff8d837fc2)
-2. ![image](https://github.com/user-attachments/assets/9c62de72-f20d-4628-b419-2b318251f1d0)
+2. ![image](https://github.com/user-attachments/assets/3701b1b2-ea82-4b76-af2f-9f2561d67f20)
 3. ![image](https://github.com/user-attachments/assets/e90315b7-25d3-4ddd-8e19-6ca802ef0204)
 4. ![image](https://github.com/user-attachments/assets/2caec25d-4d83-49f1-8aba-935178faf242)
 
@@ -51,7 +51,7 @@ In deze stap wordt CLAHE toegepast om het contrast van de grijswaardenafbeelding
 
 ### Resultaten
 1. ![image](https://github.com/user-attachments/assets/6cd25fe7-cdcb-4447-a0ae-da76cbd7096c)
-2. ![image](https://github.com/user-attachments/assets/3d1f576b-e08a-457d-b622-a761671ff128)
+2. ![image](https://github.com/user-attachments/assets/74ab6ff6-9418-4cbe-aec6-eefad4c13bc4)
 3. ![image](https://github.com/user-attachments/assets/bedf2cf5-d8c3-4989-bba7-48c1b63c4686)
 4. ![image](https://github.com/user-attachments/assets/a68bb7f2-e3b7-4389-80c0-5ea3cee500ea)
 
@@ -65,7 +65,7 @@ De functie smart_trim wordt toegepast vóór de binarisatie om storende witte ra
 
 ### Resultaten
 1. ![image](https://github.com/user-attachments/assets/c2ad0166-0e17-4ab7-8adf-39c3d7281120)
-2. ![image](https://github.com/user-attachments/assets/5dac2e0b-5123-43e3-a5f1-558929c12f15)
+2. ![image](https://github.com/user-attachments/assets/d2cd1121-8216-4f54-bdfa-fe55d37890fb)
 3. ![image](https://github.com/user-attachments/assets/e81ef82a-0276-46d9-8174-6f2475cd4df6)
 4. ![image](https://github.com/user-attachments/assets/e48059b4-5504-4148-921d-360b22175c23)
 
@@ -75,12 +75,23 @@ Door de hoogte te normaliseren, krijgen alle afbeeldingen consistente afmetingen
 
 ### Resultaten
 1. ![image](https://github.com/user-attachments/assets/1e02bfe3-fb52-4cab-be10-6a215d20be1f)
-2. ![image](https://github.com/user-attachments/assets/b5cd95e7-3508-4000-88de-796a7930f6d7)
+2. ![image](https://github.com/user-attachments/assets/cb317532-b350-45f8-a214-3ac99a392fa9)
 3. ![image](https://github.com/user-attachments/assets/5c704c82-142e-4cbb-ac31-ed14e03d999d)
 4. ![image](https://github.com/user-attachments/assets/7963f100-8eee-4e3b-8ef6-d90d5ebceac7)
 
+## 7) Binarisatie 
+Binarisatie wordt toegepast om de afbeelding te vereenvoudigen tot zwart-wit, waardoor de structuren duidelijker worden. Dit is belangrijk voor het segmenteren van contouren van cijfers. Er is gebruik gemaakt van een 2-staps binarisatiemethode gebaseerd op Sauvola's algoritme omdat deze robuust is voor beelden met veel ruis en laag contrast. Deze methode is besproken door Song et all. Deze aanpak vermindert over-segmentatie en behoudt de structuur en volledigheid van objecten, wat belangrijk is voor een correcte contourdetectie en verdere analyses. Daarnaast is de methode effectiever dan andere technieken zoals Otsu, Canny en standaard Sauvola​. Het werkt als volgt:
+* Marker selecteert de sterke, duidelijk herkenbare delen van het object. 'dit zijn zeker cijfers'
+* Mask heeft ook de zwakkere structuren met lagere intensiteit. Dit neemt ook meer ruis met zich mee.
+* Via morfologische reconstructie wordt het marker-gebied binnen de grenzen van het mask uitgebreid, zodat het object volledig maar zonder extra ruis worden terug gevuld.
 
+Er zijn veel verschillende operaties uitgevoerd op de marker en masker. Alle tussenstappen binnen het binarisatie proces zijn hier te vinden.
 
+### Resultaten
+1. ![image](https://github.com/user-attachments/assets/1bb80798-5e08-480b-a86c-576b677e60aa)
+2. ![image](https://github.com/user-attachments/assets/d7089597-c46c-4126-9b74-8a325a1e3c06)
+3. ![image](https://github.com/user-attachments/assets/f17069fd-da17-46d6-9dc7-48f5ebf3867f)
+4. ![image](https://github.com/user-attachments/assets/0a7c86e1-d1c3-4a24-96a6-8119c9666796)
 
 
 
