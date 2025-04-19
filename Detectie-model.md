@@ -2,6 +2,11 @@
 
 Om het detectie model te trainen is er gebruik gemaakt van meerdere datasets. De oorspronkelijke dataset UFPR-AMR was uiteindelijke niet voldoende. De labels van de UFPR-AMR dataset waren niet bruikbaar voor het uit eindelijke doel. De bouding boxes die oorspronkelijk bij deze dataset zijn geleverd zijn niet goed voor het uit eindelijke onderzoek. Drie voorbeelden wat er mis gaan zijn in onderstaande afbeeldingen te zien. Soms is de bounding box juist te groot en de andere keer juist te krap. Bij foto’s die vanuit een andere hoek genomen zijn zijn de bounding boxes ook te krap en staan de hoekpunten van de display er niet op. Dit komt doordat de labels van de dataset alleen de bouding box van de losse cijfers bevat en niet van het display zelf. Er is wel een model getraind met enkel deze labels, maar dit resulteerde in te krappe bounding boxes, waardoor soms delen van cijfers weg vallen. In het kader van dit onderzoek is dit niet handig, aangezien de contouren van cijfers het belangrijkste zijn en alle details belangrijk zijn voor een eventuele voorspelling voor recontructie.
    
+![image](https://github.com/user-attachments/assets/b0672ac4-f979-44f9-aa3f-dfac9eb56b5b)
+![image](https://github.com/user-attachments/assets/a85b42a5-ebf6-487b-a6d8-5ad7bcb48243)
+
+![image](https://github.com/user-attachments/assets/00e9ccce-89ba-4fa0-bd2b-76609756f20d)
+
 
 In totaal zijn er 400 foto’s handmatig geannoteerd vanuit de UFPR-AMR dataset. Aangezien het veel werk is om zelf al deze foto’s te annoteren is er op Roboflow gezocht naar aanvullende datasets, waarbij de bounding boxes beter waren. 
 De eerste dataset is de ‘MeterRead Computer Vision Project’ [1], die bestaat uit 2561 foto’s. Echter, deze dataset heeft ook digitale meters. Aangezien dit onderzoek zich richt op enkel analoog meter zijn deze er allemaal één voor één uit gefilterd, wat resulteerde in 474 foto’s. Daarnaast is er toch een extra check gedaan op deze overgebleven foto’s, om er zeker van te zijn dat de bouding boxes goed genoeg waren. Daarbij zijn een paar foto’s nog aangepast. 
