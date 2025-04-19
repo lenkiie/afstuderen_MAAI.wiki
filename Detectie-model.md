@@ -6,6 +6,8 @@ Om het detectie model te trainen is er gebruik gemaakt van meerdere datasets. De
 ![image](https://github.com/user-attachments/assets/a85b42a5-ebf6-487b-a6d8-5ad7bcb48243)
 
 ![image](https://github.com/user-attachments/assets/00e9ccce-89ba-4fa0-bd2b-76609756f20d)
+![image](https://github.com/user-attachments/assets/001dff62-72c3-47f1-9ad8-4d9be22e5c6b)
+
 
 
 In totaal zijn er 400 foto’s handmatig geannoteerd vanuit de UFPR-AMR dataset. Aangezien het veel werk is om zelf al deze foto’s te annoteren is er op Roboflow gezocht naar aanvullende datasets, waarbij de bounding boxes beter waren. 
