@@ -1,5 +1,5 @@
 - [Volledig overzicht ](https://github.com/lenkiie/afstuderen_MAAI/wiki/Volledig-overzicht)
 - [detectie model](https://github.com/lenkiie/afstuderen_MAAI/wiki/Detectie-model)
-- pre_processing
+- [Pre-processing](https://github.com/lenkiie/afstuderen_MAAI/wiki/Pre-proces)
 - ocr
 - gnn
