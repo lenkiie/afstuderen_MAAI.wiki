@@ -98,37 +98,71 @@ Binarisatie wordt toegepast om de afbeelding te vereenvoudigen tot zwart-wit, wa
 Er zijn veel verschillende operaties uitgevoerd op de marker en masker. Alle tussenstappen binnen het binarisatie proces zijn [hier](https://github.com/lenkiie/afstuderen_MAAI/wiki/Binarisatie) te vinden.
 
 ### Resultaten
-1. ![image](https://github.com/user-attachments/assets/1bb80798-5e08-480b-a86c-576b677e60aa)
-2. ![image](https://github.com/user-attachments/assets/d7089597-c46c-4126-9b74-8a325a1e3c06)
-3. ![image](https://github.com/user-attachments/assets/f17069fd-da17-46d6-9dc7-48f5ebf3867f)
-4. ![image](https://github.com/user-attachments/assets/0a7c86e1-d1c3-4a24-96a6-8119c9666796)
+1.![image](https://github.com/user-attachments/assets/1bb80798-5e08-480b-a86c-576b677e60aa)
+2.![image](https://github.com/user-attachments/assets/d7089597-c46c-4126-9b74-8a325a1e3c06)
+3.![image](https://github.com/user-attachments/assets/f17069fd-da17-46d6-9dc7-48f5ebf3867f)
+4.![image](https://github.com/user-attachments/assets/0a7c86e1-d1c3-4a24-96a6-8119c9666796)
 
 ---
 ### 8. Uniforme segmentatie 
-Het originele display wordt opgedeeld in x aantal gelijke stukken, waarbij x het aantal cijfers op het display is.  
+Het binaire displaybeeld wordt horizontaal opgedeeld in gelijke delen, waarbij elk deel één cijfer bevat. Dus het display wordt opgedeeld in x aantal gelijke stukken, waarbij x het aantal cijfers op het display is. De reden voor uniforme segmentatie is dat bij goed gepositioneerde en genormaliseerde displays, de cijfers netjes op vaste posities staan. Hierdoor is complexe objectdetectie per cijfer overbodig.
 
 ### Resultaten
-1.
-2.
-3.
-4.
+1.![image](https://github.com/user-attachments/assets/61e1edd7-8232-4b2e-8c22-80bd1c3b7f53)
+2.![image](https://github.com/user-attachments/assets/b105dadd-e261-4736-8975-a6f73bb88792)
+3.![image](https://github.com/user-attachments/assets/62cf1ed1-ee6b-4cd9-9798-150b103f0cce)
+4.![image](https://github.com/user-attachments/assets/571784ed-ee90-4111-b550-5f57da936e99)
+
+---
+
+### 9. Schoonmaken van elk segment
+Elk van de zes segmenten wordt vervolgens schoongemaakt om ruis en irrelevante structuren te verwijderen. Hiervoor wordt een morfologische opening toegepast. Deze operatie bestaat uit een erosie gevolgd door een dilatie, en verwijdert kleine ruis, terwijl de vorm van het cijfer behouden blijft.
+
+Daarna worden alle contouren gedetecteerd en gefilterd. Alleen contouren groter dan een minimale oppervlakte worden behouden (bijv. 50 pixels). Kleine contouren worden als ruis beschouwd en genegeerd. Het is belangrijk om op te merken dat de morfologische opening details binnen de cijfers kan dichten (zoals het gat in een 8 of 6). Dit wordt later gecorrigeerd. 
 
 ### Resultaten
-1.
-2.
-3.
-4.
+1.![image](https://github.com/user-attachments/assets/9f9a92f0-780c-45a5-9814-20e11a67d404)
+2.![image](https://github.com/user-attachments/assets/65e5dad7-1a6f-4f46-b04f-9578a4f6fdb0)
+3.![image](https://github.com/user-attachments/assets/899e5df7-365f-46a2-b76a-9b358023ee46)
+4.![image](https://github.com/user-attachments/assets/23d3b910-2fba-455b-a091-0525f82711e7)
+
+
+---
+
+### 10. Hoofdcomponentfiltering
+In deze stap wordt het hoofdcomponent bepaald: dit is de belangrijkste witte structuur binnen een segment, die 'waarschijnlijk' het cijfer is.
+Allereerst worden alle contouren in het binaire segment gedetecteerd. Contouren die te hoog in het segment liggen (boven min_y, bijvoorbeeld randruis bovenin) worden weggefilterd. Van de overgebleven contouren wordt de grootste (op basis van oppervlakte) geselecteerd als hoofdcomponent.
+
+Vervolgens wordt een verticale marge rond dit hoofdcomponent genomen (bijvoorbeeld 20 pixels naar boven en beneden). Alle andere contouren die binnen deze marge vallen, worden ook toegevoegd, zolang ze niet boven min_y liggen en groot genoeg zijn.
+
+Het resultaat is een afbeelding met alleen de contouren rond het hoofdcomponent — bijvoorbeeld beide delen van een "8" of het streepje bij een "7". Het doel is om een cluster van relevante vormen te isoleren, zonder al te streng te filteren. De exacte selectie van het cijfer gebeurt pas in de volgende stap.
 
 ### Resultaten
-1.
-2.
-3.
-4.
+1.![image](https://github.com/user-attachments/assets/14bdd5c5-39b1-4ca1-b040-254760693654)
+2.![image](https://github.com/user-attachments/assets/8653c21c-8fd6-40e8-92ed-dbea8cc9682c)
+3.![image](https://github.com/user-attachments/assets/d56c0d0a-d300-486a-a7c0-b7e87df46560)
+4.![image](https://github.com/user-attachments/assets/7665dfcd-43d4-40cc-97a4-aae6097ff2da)
+
+
+---
+
+### 11. Extractie van het daadwerkelijke cijfer
+Deze stap is bedoeld om uit het gesegmenteerde deel exact één cijfer te isoleren. De focus ligt op betrouwbaarheid en precisie, zodat alleen het juiste cijfer wordt behouden en ruis, randen of overlappende structuren worden uitgesloten. In eerdere stappen worden soms meerdere contouren behouden (delen van cijfers, randen, vlekken). Voor verdere analyse (zoals contourstructuur of GNN-invoer) is het essentieel dat één enkel, volledig cijfer wordt geïsoleerd. Daarom wordt hier strenger gefilterd, op basis van positie en vorm.
 
 ### Resultaten
-1.
-2.
-3.
-4.
+1. ![image](https://github.com/user-attachments/assets/86aded15-63aa-423b-b2fc-73c0f5bfe6f7)
+2. ![image](https://github.com/user-attachments/assets/2e89b8a2-1dfd-48e6-9db6-8d6001be14f1)
+3. ![image](https://github.com/user-attachments/assets/06e51e7a-42cf-4e2a-8145-5e64976fa0ad)
+4. ![image](https://github.com/user-attachments/assets/f407626e-6fda-4cf2-9d18-47bec6684f09)
+---
 
+### 12. Contourdetectie en visualisatie
+In deze laatste stap worden de contouren van het geïsoleerde cijfer gedetecteerd en gevisualiseerd. Deze contouren vormen de basis voor het GNN waarbij cijferstructuren als graaf kunnen worden gemodelleerd.
+
+
+### Resultaten
+1.![image](https://github.com/user-attachments/assets/e6177d7c-54e8-4d43-9ba9-8d16cd86979c)
+2.![image](https://github.com/user-attachments/assets/4a28f82f-49f1-4d09-ba0d-afac2b976aea)
+3.![image](https://github.com/user-attachments/assets/edeb02c7-1b02-435c-909d-e691e60b0d0b)
+4.![image](https://github.com/user-attachments/assets/3ec1c58c-2581-4b0d-8751-80b2d566d9f8)
 
