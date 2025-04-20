@@ -166,3 +166,18 @@ In deze laatste stap worden de contouren van het geïsoleerde cijfer gedetecteer
 3.![image](https://github.com/user-attachments/assets/edeb02c7-1b02-435c-909d-e691e60b0d0b)
 4.![image](https://github.com/user-attachments/assets/3ec1c58c-2581-4b0d-8751-80b2d566d9f8)
 
+## Samengevat
+Het uit eindelijke resultaat is een binair beeld, waarbij de cijfers zijn gesegmenteerd en de contouren zijn omlijnd. 
+
+### Meter 1
+![image](https://github.com/user-attachments/assets/532fcc05-9af1-4399-a34a-91fef2b3c3d4)
+![image](https://github.com/user-attachments/assets/e6177d7c-54e8-4d43-9ba9-8d16cd86979c)
+### Meter 2
+![image](https://github.com/user-attachments/assets/f9e4a5d8-aa49-4ef7-889d-d24f336afcaf)
+![image](https://github.com/user-attachments/assets/4a28f82f-49f1-4d09-ba0d-afac2b976aea)
+### Meter 3
+![image](https://github.com/user-attachments/assets/5e4d16cd-cc31-4e5b-9379-8f124951a02d)
+![image](https://github.com/user-attachments/assets/edeb02c7-1b02-435c-909d-e691e60b0d0b)
+### Meter 3
+![image](https://github.com/user-attachments/assets/a2dc002a-eed5-4fa6-b0f6-f0ac07c71388)
+![image](https://github.com/user-attachments/assets/3ec1c58c-2581-4b0d-8751-80b2d566d9f8)
