@@ -1,5 +1,6 @@
 - [Volledig overzicht ](https://github.com/lenkiie/afstuderen_MAAI/wiki/Volledig-overzicht)
 - [detectie model](https://github.com/lenkiie/afstuderen_MAAI/wiki/Detectie-model)
 - [Pre-processing](https://github.com/lenkiie/afstuderen_MAAI/wiki/Pre-proces)
+- [Binarisatie](https://github.com/lenkiie/afstuderen_MAAI/wiki/Binarisatie)
 - ocr
 - gnn
