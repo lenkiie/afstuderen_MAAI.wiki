@@ -103,7 +103,32 @@ Er zijn veel verschillende operaties uitgevoerd op de marker en masker. Alle tus
 3. ![image](https://github.com/user-attachments/assets/f17069fd-da17-46d6-9dc7-48f5ebf3867f)
 4. ![image](https://github.com/user-attachments/assets/0a7c86e1-d1c3-4a24-96a6-8119c9666796)
 
+---
+### 8. Uniforme segmentatie 
+Het originele display wordt opgedeeld in x aantal gelijke stukken, waarbij x het aantal cijfers op het display is.  
 
+### Resultaten
+1.
+2.
+3.
+4.
 
+### Resultaten
+1.
+2.
+3.
+4.
+
+### Resultaten
+1.
+2.
+3.
+4.
+
+### Resultaten
+1.
+2.
+3.
+4.
 
 
