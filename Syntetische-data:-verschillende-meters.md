@@ -26,9 +26,6 @@ Hieronder worden uit de verschillende datasets de meters op een rijtje gezet. Oo
 ![image](https://github.com/user-attachments/assets/3b0ad339-b3b3-4c41-9b90-55dfb2d0acc2)
 
 
-### elster
-![image](https://github.com/user-attachments/assets/89b59bc5-82a2-40e1-8f7a-336c8e5f06c6)
-
 ### elster ME21A
 ![image](https://github.com/user-attachments/assets/321264b1-1dae-4aba-b577-4edb046ab3f3)
 
@@ -42,12 +39,18 @@ Hieronder worden uit de verschillende datasets de meters op een rijtje gezet. Oo
 ### FAE MF-97G
 ![image](https://github.com/user-attachments/assets/f9c4a956-df9a-4b24-a57b-95271d1eb9d6)
 
+### FAE MFT-120G
+![image](https://github.com/user-attachments/assets/960e5676-4fef-4bf6-8096-772ec8fa6f42)
+
+
 ### fae Cronos 6001-A
 ![image](https://github.com/user-attachments/assets/0632009c-7289-4156-9d60-c771b0871051)
 
 ### fae cronos 6003
 ![image](https://github.com/user-attachments/assets/01199820-c997-4f67-a4f2-320e6250aa4f)
 
+### FAE MFB-04G
+![image](https://github.com/user-attachments/assets/733fcd2a-ff01-4693-81fd-b3f1415d081d)
 
 ### Schlumberger
 ![image](https://github.com/user-attachments/assets/c092a0e7-7a2d-4522-aa7c-892f07647bc9)
@@ -66,6 +69,7 @@ Hieronder worden uit de verschillende datasets de meters op een rijtje gezet. Oo
 
 ### General electric
 ![image](https://github.com/user-attachments/assets/832a0605-7fb0-431d-94dd-e2e8c7716abe)
+
 
 
 
