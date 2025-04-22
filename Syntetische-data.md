@@ -5,6 +5,7 @@ In plaats van te starten met echte meetbeelden, is ervoor gekozen om een synthet
 
 
 ## Categorieën in de dataset
+### Schone variant (clean):
 Dit deel bevat perfecte schone cijfers, gegenereerd met verschillende fonts die lijken op cijfers van de verschillende meters. De cijfers zijn volledig zichtbaar, gecentreerd en scherp, zonder enige vervuiling of storing.
 Gebruik:
 - CNN: Deze cijfers vormen de basis voor classificatie, zodat het model leert hoe een “ideaal” cijfer eruitziet.
@@ -12,14 +13,14 @@ Gebruik:
 
 Door te starten met deze ideale beelden, leert het CNN duidelijke en zuivere kenmerken van cijfers. Tegelijkertijd biedt het het GNN een eenduidige referentie bij het reconstrueren van beschadigde cijfers.
 
-## Licht vervuilde variant (noisy) via data augmentatie:
+### Licht vervuilde variant (noisy) via data augmentatie:
 Hierbij worden op basis van de schone cijferbeelden lichte verstoringen toegevoegd in real-time, zoals witte ruis, kleine rotaties, contrastvariatie, shifting en blur, aan de hand van automatische data augmentatie bij het trainen.
 Gebruik:
 - CNN: Het augmentatieproces wordt geïntegreerd in de trainingspipeline van het CNN, zodat het model tijdens het trainen leert omgaan met realistische variaties en zo robuuster wordt.
 
 In praktijksituaties komt het zelden voor dat cijfers perfect zijn. Reflectie, vuil, beweging of compressie kunnen voor kleine afwijkingen zorgen. Door augmentaties toe te passen tijdens training, leert het CNN invariantie ontwikkelen voor dit soort visuele verstoringen, zonder dat daarvoor aparte datasets hoeven te worden aangemaakt. 
 
-## Zwaar vervuilde variant (damaged):
+### Zwaar vervuilde variant (damaged):
 Hierbij zijn delen van het cijfer verwijderd, bedekt of aangevuld met clusters witte pixels, waardoor het cijfer deels onherkenbaar is geworden. Denk aan afgebroken lijnen, overstraling of vervaging door vuil of schade.
 Gebruik:
 - GNN: Deze beelden worden gebruikt als input voor het reconstructiemodel. Het doel is om op basis van het patroon dat nog over is, het oorspronkelijke cijferbeeld terug te reconstrueren.
