@@ -22,5 +22,6 @@ De gekozen fonts zijn overzichtelijk weergegeven in Tabel 1, samen met voorbeeld
 
 ![image](https://github.com/user-attachments/assets/7072833b-dc4d-43b7-ac85-fbda5483e2c6)
 
+https://learn.microsoft.com/en-us/typography/font-list/walbaum
 
 
