@@ -71,6 +71,8 @@ Hieronder worden uit de verschillende datasets de meters op een rijtje gezet. Oo
 ![image](https://github.com/user-attachments/assets/832a0605-7fb0-431d-94dd-e2e8c7716abe)
 
 
+## Cijfers per meter
+![image](https://github.com/user-attachments/assets/b918edcf-3459-47b9-a289-1e187b37eac4)
 
 
 
