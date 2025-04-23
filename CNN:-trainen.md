@@ -12,3 +12,5 @@ De augmentaties worden toegepast op zowel de trainingsset als de validatieset, m
 
 Om te voorkomen dat het model te lang doortraint of overfit, is early stopping toegepast. Hierbij wordt de validatieloss gemeten, als deze gedurende 10 epochs niet verbetert, wordt de training automatisch gestopt. De gewichten van het model worden vervolgens teruggezet naar het punt met de beste validatiescore.
 
+![image](https://github.com/user-attachments/assets/14c6ef4e-2b2e-41c2-999b-27f559501815)
+
