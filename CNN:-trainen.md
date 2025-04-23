@@ -1,27 +1,14 @@
 
 https://keras.io/examples/vision/mnist_convnet/
 
-Als startmodel is gekozen voor een 'simpel' convolutioneel neuraal netwerk (CNN) dat ook wordt aangehaald in de [Keras documentatie](https://keras.io/examples/vision/mnist_convnet/). Dit model is bewust gekozen als baseline, vanwege de eenvoud en bewezen effectiviteit bij het herkennen van handgeschreven cijfers.
+Als startmodel is gekozen voor een 'simpel' convolutioneel neuraal netwerk (CNN) dat ook wordt aangehaald in de [Keras documentatie](https://keras.io/examples/vision/mnist_convnet/). Dit model is bewust gekozen als baseline, vanwege de eenvoud en bewezen effectiviteit bij het herkennen van handgeschreven cijfers uit de MNIST dataset.
 
-Voor de training is gebruikgemaakt van K-Fold cross-validation (met 5 folds), waarbij de trainset in vijf gelijke delen is opgesplitst. In iedere iteratie worden vier delen gebruikt voor training en één deel voor validatie. Deze aanpak is gekozen omdat de dataset relatief klein is en het belangrijk is om maximaal gebruik te maken van alle beschikbare data én tegelijk een betrouwbare schatting te krijgen van de generaliseerbaarheid van het model.
+Het CNN wordt getraind met behulp van de eerder beschreven noisy dataset, waarbij de augmentaties in real-time worden toegepast via `ImageDataGenerator`. Deze augmentaties zorgen ervoor dat het model continu wordt geïntroduceerd aan nieuwe varianten van de cijfers, waardoor het leert omgaan met natuurlijke beeldverstoringen zoals die in industriële toepassingen voorkomen.
 
-Door elke fold afzonderlijk te trainen en te valideren, wordt het risico op overfitting beperkt en ontstaat er een robuuster beeld van de prestaties van het model over verschillende verdelingen van de data.
+## Trainingsopzet
+Voor het trainen is gebruikgemaakt van 5-fold cross-validation, waarbij de dataset in vijf delen wordt gesplitst. In elke iteratie wordt één deel als validatieset gebruikt en de overige vier als trainingsdata. Dit verhoogt de betrouwbaarheid van de evaluatie, omdat het model telkens op een andere verdeling van de data wordt getest.
 
+De augmentaties worden toegepast op zowel de trainingsset als de validatieset, met als doel om de prestaties van het model te evalueren onder realistische omstandigheden. Dit wijkt af van klassieke methodes waarin de validatieset niet veranderd wordt. In deze context wordt augmentatie echter gezien als een representatie van het werkelijke gebruik en daarom is het ook relevant om tijdens de validatie vervormingen toe te passen.
 
-## basismodel 
-
-Het basismodel is getraind met behulp van 5-fold cross-validation en early stopping, zonder toepassing van data-augmentatie. De resultaten tonen aan dat het model in staat is om de trainingsdata effectief te leren, met in alle folds een hoge trainingsnauwkeurigheid die oploopt tot boven de 98%. Ook de validatienauwkeurigheid is relatief hoog en consistent, met waarden tussen de 85% en 95%, afhankelijk van de fold.
-
-De gemiddelde leercurves laten een toenamen in nauwkeurigheid zien gedurende de eerste 5 tot 10 epochs, gevolgd door een stabilisatie. De loss curve dalen in de eerste epochs snel, maar laten in tegenstelling daarop bij sommige folds een lichte toenamen in de validatie loss zien als de training vordert. Dit is een teken van overfitting: het model presteert goed op de traindata, maar verliest gedeeltelijk zijn generalisatievermogen naar ongeziene data.
-![image](https://github.com/user-attachments/assets/7786456a-5f89-40be-8a0e-094cf4e7e684)
-![image](https://github.com/user-attachments/assets/a27cb4f0-532d-4f17-b832-85c38a3724dc)
-
-Gezien de eerder benoemde signalen van overfitting en het feit dat de dataset een beperkte omvang heeft, ligt het voor de hand om in de volgende itatie data augmentatie toe te passen. Door variaties zoals rotaties, vervuiling en zoom toe te voegen tijdens het trainen, wordt het model robuuster.
-
-Met behulpt van een `ImageDataGenerator` zal het model getraind worden op real-time gegenereerde inputbeelden. De verwachting is dat dit leidt tot een betere generalisatie en een daling van de validation loss, vooral in de latere epochs.
-
- 
-
-## Data augmentatie
-De exacte instellingen van de `ImageDataGenerator` zijn hier te vinden. Deze `ImageDataGenerator` is toegepast tijdens het trainen om data augmentatie toe te passen. 
+Om te voorkomen dat het model te lang doortraint of overfit, is early stopping toegepast. Hierbij wordt de validatieloss gemeten, als deze gedurende 10 epochs niet verbetert, wordt de training automatisch gestopt. De gewichten van het model worden vervolgens teruggezet naar het punt met de beste validatiescore.
 
