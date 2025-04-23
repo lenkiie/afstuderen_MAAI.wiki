@@ -36,8 +36,8 @@ Door elke fold afzonderlijk te trainen en te valideren, wordt het risico op over
 Het basismodel is getraind met behulp van 5-fold cross-validation en early stopping, zonder toepassing van data-augmentatie. De resultaten tonen aan dat het model in staat is om de trainingsdata effectief te leren, met in alle folds een hoge trainingsnauwkeurigheid die oploopt tot boven de 98%. Ook de validatienauwkeurigheid is relatief hoog en consistent, met waarden tussen de 85% en 95%, afhankelijk van de fold.
 
 De gemiddelde leercurves laten een toenamen in nauwkeurigheid zien gedurende de eerste 5 tot 10 epochs, gevolgd door een stabilisatie. De loss curve dalen in de eerste epochs snel, maar laten in tegenstelling daarop bij sommige folds een lichte toenamen in de validatie loss zien als de training vordert. Dit is een teken van overfitting: het model presteert goed op de traindata, maar verliest gedeeltelijk zijn generalisatievermogen naar ongeziene data.
-![image](https://github.com/user-attachments/assets/d1fee8c7-4072-470d-a81d-f1daa7f2e3d3)
-![image](https://github.com/user-attachments/assets/3963c409-cc7a-426d-ac92-8684c20f014d)
+![image](https://github.com/user-attachments/assets/7786456a-5f89-40be-8a0e-094cf4e7e684)
+![image](https://github.com/user-attachments/assets/a27cb4f0-532d-4f17-b832-85c38a3724dc)
 
 Gezien de eerder benoemde signalen van overfitting en het feit dat de dataset een beperkte omvang heeft, ligt het voor de hand om in de volgende itatie data augmentatie toe te passen. Door variaties zoals rotaties, vervuiling en zoom toe te voegen tijdens het trainen, wordt het model robuuster.
 
