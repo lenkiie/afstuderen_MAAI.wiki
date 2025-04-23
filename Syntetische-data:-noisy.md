@@ -5,8 +5,7 @@ Om een beter beeld te krijgen van het effect van de verschillende augmentaties, 
 ![image](https://github.com/user-attachments/assets/9f1a4728-7fba-4d43-b735-5a727604c024)
 
 
-![image](https://github.com/user-attachments/assets/d3394db7-6f1f-446f-a509-61ee48ca693e)
-
+![image](https://github.com/user-attachments/assets/45161919-bdd0-4593-b4b9-5b714eafe258)
 Om te laten zien hoe de verschillende augmentaties gezamenlijk invloed hebben op de invoer van het model, is er een experiment uitgevoerd waarbij willekeurig twintig voorbeeldcijfers worden gebruikt. De augmentaties worden per afbeelding willekeurig toegepast binnen opgegeven grenzen, wat betekent dat bij elke nieuwe generatie een unieke combinatie van vervormingen ontstaat. Hierdoor wordt het model tijdens training voorgesteld aan een brede variatie van mogelijke verstoringen die realistisch zijn voor industriële omstandigheden, zoals lichte rotatieafwijkingen, schaalverschillen tussen meters, perspectiefvervorming en imperfecte binarisatie.
 
 ![image](https://github.com/user-attachments/assets/dc9682dc-eb85-480f-8d34-cd4d7272b487)
