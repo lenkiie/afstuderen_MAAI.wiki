@@ -24,4 +24,7 @@ De gekozen fonts zijn overzichtelijk weergegeven in Tabel 1, samen met voorbeeld
 
 https://learn.microsoft.com/en-us/typography/font-list/walbaum
 
+Om de dataset meer variatie te geven is er voor elke font 5 verschillende diktes toe gepast: medium, normaal, dik, dun en extra dun. Dit sluit ook aan op de verwachte input die het CNN kan verwachten. Door de segmentatie van de cijfers, verschillende uitgevoerde operaties en verschillende omstandigheden, kunnen de cijfers in dikte verschillen. Om het CNN robuust te maken tegen deze variatie en de dataset uit te breiden zijn dus deze verschillende diktes toegevoegd in de clean dataset. Ook voor het GNN kan dit helpen zodat als hij een dun contour krijgt, ook weet hoe deze op de juiste manier gereconstrueerd kan worden.
 
+
+![image](https://github.com/user-attachments/assets/c53abacc-66c5-4e77-ba12-f2ee9932cb3f)
