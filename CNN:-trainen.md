@@ -1,26 +1,3 @@
-model = models.Sequential([
-            keras.Input(shape=input_shape),
-            layers.Conv2D(32, kernel_size=(3, 3), activation="relu"),
-            layers.MaxPooling2D(pool_size=(2, 2)),
-            layers.Conv2D(64, kernel_size=(3, 3), activation="relu"),
-            layers.MaxPooling2D(pool_size=(2, 2)),
-            layers.Flatten(),
-            layers.Dropout(0.5),
-            layers.Dense(num_classes, activation="softmax"),
-        ])
-
-https://keras.io/examples/vision/mnist_convnet/
-
-model = models.Sequential([
-            keras.Input(shape=input_shape),
-            layers.Conv2D(32, kernel_size=(3, 3), activation="relu"),
-            layers.MaxPooling2D(pool_size=(2, 2)),
-            layers.Conv2D(64, kernel_size=(3, 3), activation="relu"),
-            layers.MaxPooling2D(pool_size=(2, 2)),
-            layers.Flatten(),
-            layers.Dropout(0.5),
-            layers.Dense(num_classes, activation="softmax"),
-        ])
 
 https://keras.io/examples/vision/mnist_convnet/
 
@@ -31,7 +8,7 @@ Voor de training is gebruikgemaakt van K-Fold cross-validation (met 5 folds), wa
 Door elke fold afzonderlijk te trainen en te valideren, wordt het risico op overfitting beperkt en ontstaat er een robuuster beeld van de prestaties van het model over verschillende verdelingen van de data.
 
 
-***
+## basismodel 
 
 Het basismodel is getraind met behulp van 5-fold cross-validation en early stopping, zonder toepassing van data-augmentatie. De resultaten tonen aan dat het model in staat is om de trainingsdata effectief te leren, met in alle folds een hoge trainingsnauwkeurigheid die oploopt tot boven de 98%. Ook de validatienauwkeurigheid is relatief hoog en consistent, met waarden tussen de 85% en 95%, afhankelijk van de fold.
 
@@ -45,4 +22,6 @@ Met behulpt van een `ImageDataGenerator` zal het model getraind worden op real-t
 
  
 
+## Data augmentatie
+De exacte instellingen van de `ImageDataGenerator` zijn hier te vinden. Deze `ImageDataGenerator` is toegepast tijdens het trainen om data augmentatie toe te passen. 
 
