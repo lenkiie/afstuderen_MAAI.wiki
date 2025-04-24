@@ -35,3 +35,10 @@ Starten met het detectie model:
 * Preprocessing pipeline maken.
 * Veel problemen die zich gingen opstapelen. 
 
+# week 8 (17)
+* Analyse verschillende cijfers van verschillende type meters. Waar moet mijn synthetische data aan voldoen? zijn er verschillen in cijfers?
+* synthetischedata gemaakt: clean en noisy voor CNN.
+* wat is goed start punt voor CNN? Simpel CNN voor mnist dataset
+* CNN trainen. 
+
+
