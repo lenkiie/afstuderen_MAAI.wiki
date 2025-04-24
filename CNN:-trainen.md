@@ -19,7 +19,6 @@ Om te voorkomen dat het model te lang doortraint of overfit, is early stopping t
 
 ![image](https://github.com/user-attachments/assets/14c6ef4e-2b2e-41c2-999b-27f559501815)
 
-
-![image](https://github.com/user-attachments/assets/a5f7d4aa-11d0-409a-8b33-a5d10c0c7fbb)
-epoch  100 eraly stopping 20.....
+![image](https://github.com/user-attachments/assets/b25a9eb3-2f4f-4ef4-9e50-3dbde4f7c17c)
+epoch  200 earaly stopping 20.....
 zeker nog niet uitgetraind.
