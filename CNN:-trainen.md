@@ -1,14 +1,16 @@
 
 https://keras.io/examples/vision/mnist_convnet/
 
-Als startmodel is gekozen voor een 'simpel' convolutioneel neuraal netwerk (CNN) dat ook wordt aangehaald in de [Keras documentatie](https://keras.io/examples/vision/mnist_convnet/). Dit model is bewust gekozen als baseline, vanwege de eenvoud en bewezen effectiviteit bij het herkennen van handgeschreven cijfers uit de MNIST dataset.
+## Modelkeuze
+Als startmodel is gekozen voor een eenvoudig convolutioneel neuraal netwerk (CNN), zoals beschreven in de Keras-documentatie. Dit model wordt als baseline gebruikt vanwege zijn eenvoud en bewezen effectiviteit bij herkenningstaken zoals handgeschreven cijfers uit de grootschalige MNIST-dataset.
 
-Het CNN wordt getraind met behulp van de eerder beschreven noisy dataset, waarbij de augmentaties in real-time worden toegepast via `ImageDataGenerator`. Deze augmentaties zorgen ervoor dat het model continu wordt geïntroduceerd aan nieuwe varianten van de cijfers, waardoor het leert omgaan met natuurlijke beeldverstoringen zoals die in industriële toepassingen voorkomen.
+In tegenstelling tot MNIST, die tienduizenden gelabelde voorbeelden bevat, is de dataset in voor dit onderzoek aanzienlijk kleiner. Dit betekent dat het model gevoeliger is voor overfitting en dat het leerproces minder generaliseerbaar is zonder aanvullende maatregelen. Daarom is ervoor gekozen om K-Fold cross-validation toe te passen, zodat het model in meerdere iteraties op verschillende delen van de data wordt getraind en gevalideerd. Op die manier wordt de beschikbare data efficiënter benut en wordt een betrouwbaardere prestatie-evaluatie verkregen.
 
-## Trainingsopzet
-Voor het trainen is gebruikgemaakt van 5-fold cross-validation, waarbij de dataset in vijf delen wordt gesplitst. In elke iteratie wordt één deel als validatieset gebruikt en de overige vier als trainingsdata. Dit verhoogt de betrouwbaarheid van de evaluatie, omdat het model telkens op een andere verdeling van de data wordt getest.
+Zoals eerder toegelicht in het hoofdstuk Synthetische data, wordt data-augmentatie in dit onderzoek niet alleen ingezet als regularisatietechniek, maar vooral om realistische beeldvervormingen te simuleren zoals die in industriële toepassingen voorkomen. Deze aanpak is direct geïntegreerd in de training van het CNN-model.
 
-De augmentaties worden toegepast op zowel de trainingsset als de validatieset, met als doel om de prestaties van het model te evalueren onder realistische omstandigheden. Dit wijkt af van klassieke methodes waarin de validatieset niet veranderd wordt. In deze context wordt augmentatie echter gezien als een representatie van het werkelijke gebruik en daarom is het ook relevant om tijdens de validatie vervormingen toe te passen.
+Tijdens het trainen wordt gebruikgemaakt van een hybride augmentatiestrategie waarbij real-time augmentaties worden toegepast op de trainingsdata. Deze augmentaties veranderen voortdurend, zodat het model bij elke epoch wordt blootgesteld aan nieuwe varianten van de inputbeelden.
+
+Voor de validatieset wordt daarentegen een vaste set geaugmenteerde beelden gegenereerd voorafgaand aan het trainen. Gedurende de training verandert deze validatieset NIET. Hierdoor blijft de evaluatie gedurende het leerproces consistent, terwijl de beelden wel realistische vervormingen bevatten. Zo wordt het model niet alleen getraind maar ook geëvalueerd met data die representatief is voor de uiteindelijke toepassing. zonder dat dit leidt tot ‘data lekkage’ of vertekening van de validatiescore.
 
 Om te voorkomen dat het model te lang doortraint of overfit, is early stopping toegepast. Hierbij wordt de validatieloss gemeten, als deze gedurende 10 epochs niet verbetert, wordt de training automatisch gestopt. De gewichten van het model worden vervolgens teruggezet naar het punt met de beste validatiescore.
 
@@ -16,4 +18,6 @@ Om te voorkomen dat het model te lang doortraint of overfit, is early stopping t
 
 
 ![image](https://github.com/user-attachments/assets/14c6ef4e-2b2e-41c2-999b-27f559501815)
+
+
 
