@@ -38,3 +38,7 @@ volledige train data
 ***
 langere early stopping 20
 ![image](https://github.com/user-attachments/assets/bbd62970-42ec-4828-8ff4-96433a378273)
+
+## Meer data
+![image](https://github.com/user-attachments/assets/32758de1-e214-4616-a96b-b269e6a83f3c)
+
