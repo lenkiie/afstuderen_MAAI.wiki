@@ -14,11 +14,27 @@ Voor de validatieset wordt daarentegen een vaste set geaugmenteerde beelden gege
 
 Om te voorkomen dat het model te lang doortraint of overfit, is early stopping toegepast. Hierbij wordt de validatieloss gemeten, als deze gedurende 10 epochs niet verbetert, wordt de training automatisch gestopt. De gewichten van het model worden vervolgens teruggezet naar het punt met de beste validatiescore.
 
-![image](https://github.com/user-attachments/assets/52deb625-12cc-4eb5-9f9c-fdd68e42aee2)
+
 early stopping 10 epoch 200.
 
 model gaat niet overfitten en prestatie stagneerd, zowel in de acc als in de loss. model complexiteit verhogen.
 
 
+![image](https://github.com/user-attachments/assets/172c6fd2-5f7a-46d0-b42f-c795b5bb1373)
+
+met extra laag
+
+![image](https://github.com/user-attachments/assets/33ac15e5-9c99-45a1-8533-4b942344b33b)
 
 
+volledige train data
+![image](https://github.com/user-attachments/assets/c969bb0c-74ac-48c1-b83f-9fc08ef279d9)
+
+
+![image](https://github.com/user-attachments/assets/2d57a337-2519-4903-9835-8d64c71b642d)
+![image](https://github.com/user-attachments/assets/95dd63e5-8df5-4a17-9b6e-aa3cb9ff9295)
+
+
+***
+langere early stopping 20
+![image](https://github.com/user-attachments/assets/bbd62970-42ec-4828-8ff4-96433a378273)
