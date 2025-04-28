@@ -17,5 +17,15 @@ Hoewel ElasticTransform geschikt is om realistische vervormingen te simuleren vo
 het toevoegen van rafel ruis langs de randen is ook uitgesloten bij de targets voor het GNN. Hoewel deze methode realistische randonregelmatigheden kan nabootsen, zou het toevoegen van zulk rafelruis de scherpte van de cijfercontouren verminderen. Dit kan het reconstructiedoel verstoren en de training van het GNN moeilijker maken. Omdat een duidelijke en scherpe rand belangrijk is voor een consistente en betrouwbare reconstructietaak, is ervoor gekozen om deze vorm van augmentatie niet toe te passen op de targets.
 
 
-
 Door deze bewuste beperking van augmentatiewaardes blijven de targets visueel betrouwbaar en goed interpreteerbaar. De targets zijn hiermee doelgericht iets ‘perfecter’ dan de inputbeelden van het CNN, zodat het GNN een duidelijk en consistent leerdoel heeft. 
+
+![image](https://github.com/user-attachments/assets/ad233858-0aa2-4aad-a96e-9ef702b87b43)
+
+20 willekeurige gegenereerde targets:
+![image](https://github.com/user-attachments/assets/5831dc77-ef67-439f-8579-b39fbdfba5ee)
+![image](https://github.com/user-attachments/assets/712b733b-1802-4fd8-b9d5-f17e24311cbc)
+![image](https://github.com/user-attachments/assets/6d7a2d33-1ca5-490b-9bd4-324ac08be940)
+![image](https://github.com/user-attachments/assets/5bb97a71-3962-49be-81c5-e66ed4c4cd26)
+
+
+
