@@ -108,76 +108,74 @@ Er zijn veel verschillende operaties uitgevoerd op de marker en masker. Alle tus
 Het binaire displaybeeld wordt horizontaal opgedeeld in gelijke delen, waarbij elk deel één cijfer bevat. Dus het display wordt opgedeeld in x aantal gelijke stukken, waarbij x het aantal cijfers op het display is. De reden voor uniforme segmentatie is dat bij goed gepositioneerde en genormaliseerde displays, de cijfers netjes op vaste posities staan. Hierdoor is complexe objectdetectie per cijfer overbodig.
 
 ### Resultaten
-1.![image](https://github.com/user-attachments/assets/61e1edd7-8232-4b2e-8c22-80bd1c3b7f53)
-2.![image](https://github.com/user-attachments/assets/b105dadd-e261-4736-8975-a6f73bb88792)
-3.![image](https://github.com/user-attachments/assets/62cf1ed1-ee6b-4cd9-9798-150b103f0cce)
-4.![image](https://github.com/user-attachments/assets/571784ed-ee90-4111-b550-5f57da936e99)
+1.![image](https://github.com/user-attachments/assets/3a207bf0-1a9e-4848-8a2d-c255d31cdf4a)
+2.![image](https://github.com/user-attachments/assets/fb4d6737-0ec5-407d-990e-2704a844241a)
+3.![image](https://github.com/user-attachments/assets/e817b899-fe7a-47a6-a18f-447d3559875c)
+4.![image](https://github.com/user-attachments/assets/090f6b4c-936f-4ddd-a643-b764999f5547)
+
 
 ---
 
 ### 9. Schoonmaken van elk segment
-Elk van de zes segmenten wordt vervolgens schoongemaakt om ruis en irrelevante structuren te verwijderen. Hiervoor wordt een morfologische opening toegepast. Deze operatie bestaat uit een erosie gevolgd door een dilatie, en verwijdert kleine ruis, terwijl de vorm van het cijfer behouden blijft.
-
-Daarna worden alle contouren gedetecteerd en gefilterd. Alleen contouren groter dan een minimale oppervlakte worden behouden (bijv. 50 pixels). Kleine contouren worden als ruis beschouwd en genegeerd. Het is belangrijk om op te merken dat de morfologische opening details binnen de cijfers kan dichten (zoals het gat in een 8 of 6). Dit wordt later gecorrigeerd. 
-
-### Resultaten
-1.![image](https://github.com/user-attachments/assets/9f9a92f0-780c-45a5-9814-20e11a67d404)
-2.![image](https://github.com/user-attachments/assets/65e5dad7-1a6f-4f46-b04f-9578a4f6fdb0)
-3.![image](https://github.com/user-attachments/assets/899e5df7-365f-46a2-b76a-9b358023ee46)
-4.![image](https://github.com/user-attachments/assets/23d3b910-2fba-455b-a091-0525f82711e7)
+Na segmentatie bevatten de afzonderlijke segmenten vaak nog ruis of ongewenste structuren. 
+Methode:
+- Horizontale lijnenfilter: hierbij worden lange horizontale lijnen gedetecteerd en verwijderd om te voorkomen dat deze lijnen het cijfer beïnvloeden. Soms zit er bijvoorbeeld een witte rand om de cijfers heen.
+- Morfologische opening: daarna worden morfologische opening uitgevoerd, om kleine ruis en losstaande pixels te verwijderen.
 
 
 ---
 
-### 10. Hoofdcomponentfiltering
-In deze stap wordt het hoofdcomponent bepaald: dit is de belangrijkste witte structuur binnen een segment, die 'waarschijnlijk' het cijfer is.
-Allereerst worden alle contouren in het binaire segment gedetecteerd. Contouren die te hoog in het segment liggen (boven min_y, bijvoorbeeld randruis bovenin) worden weggefilterd. Van de overgebleven contouren wordt de grootste (op basis van oppervlakte) geselecteerd als hoofdcomponent.
+### 10.  Detectie van Contouren
+Na het schoonmaken worden alle contouren binnen elk segment gedetecteerd.
+Methode:
+- Contourdetectie wordt uitgevoerd met behulp van OpenCV's findContours-functie.
+- Alleen contouren groter dan een bepaalde minimale oppervlakte (50 pixels) worden behouden.
 
-Vervolgens wordt een verticale marge rond dit hoofdcomponent genomen (bijvoorbeeld 20 pixels naar boven en beneden). Alle andere contouren die binnen deze marge vallen, worden ook toegevoegd, zolang ze niet boven min_y liggen en groot genoeg zijn.
+Kleine contouren zijn vaak artefacten en geen onderdeel van een echt cijfer. Door te filteren op grootte worden deze storingen effectief verwijderd.\
 
-Het resultaat is een afbeelding met alleen de contouren rond het hoofdcomponent — bijvoorbeeld beide delen van een "8" of het streepje bij een "7". Het doel is om een cluster van relevante vormen te isoleren, zonder al te streng te filteren. De exacte selectie van het cijfer gebeurt pas in de volgende stap.
+---
 
-### Resultaten
-1.![image](https://github.com/user-attachments/assets/14bdd5c5-39b1-4ca1-b040-254760693654)
-2.![image](https://github.com/user-attachments/assets/8653c21c-8fd6-40e8-92ed-dbea8cc9682c)
-3.![image](https://github.com/user-attachments/assets/d56c0d0a-d300-486a-a7c0-b7e87df46560)
-4.![image](https://github.com/user-attachments/assets/7665dfcd-43d4-40cc-97a4-aae6097ff2da)
+### 11. Hoofdcomponentfiltering
+In deze stap wordt het belangrijkste contour binnen elk segment geselecteerd.
+Methode:
+- Van de gedetecteerde contouren worden diegene gefilterd, die niet te hoog liggen (boven min_y) en voldoen aan minimale vormcriteria.
+- Voor overgebleven contouren worden de grootste (op basis van oppervlakte) geselecteerd als hoofdcomponent.
+- Een verticale marge (+- 20 pixels) rondom het hoofdcomponent wordt toegepast.
+- Alle contouren binnen deze marge ?orden toegevoegd aan het hoofdcomponent. 
+
 
 
 ---
 
-### 11. Extractie van het daadwerkelijke cijfer
-Deze stap is bedoeld om uit het gesegmenteerde deel exact één cijfer te isoleren. De focus ligt op betrouwbaarheid en precisie, zodat alleen het juiste cijfer wordt behouden en ruis, randen of overlappende structuren worden uitgesloten. In eerdere stappen worden soms meerdere contouren behouden (delen van cijfers, randen, vlekken). Voor verdere analyse (zoals contourstructuur of GNN-invoer) is het essentieel dat één enkel, volledig cijfer wordt geïsoleerd. Daarom wordt hier strenger gefilterd, op basis van positie en vorm.
+### 12. Extractie van het Finale Cijfer
+De hoofdcomponent kan nog steeds meerdere contouren bevatten, zoals restvormen of randen.
+Daarom wordt in deze stap nog strenger gefilterd om exact één cijfer te isoleren.
+Methode: 
+De contouren worden opnieuw geëvalueerd op basis van meerdere vormkenmerken:
+- Minimale hoogte (>10 pixels) en breedte (>5 pixels): kleine ruis wordt geëlimineerd.
+- Aspect ratio (breedte/hoogte verhouding) tussen 0.1 en 3.0: Een aspect ratio <0.1 duidt op een storende verticale lijn. Een aspect ratio >3.0 wijst op een dominante horizontale lijn.
+- Extent (verhouding tussen contourgebied en de oppervlakte van de omhullende rechthoek) groter dan 0.2: Dit zorgt ervoor dat het contour substantieel gevuld is, zoals verwacht bij cijfers.
+
+Indien geen contour aan alle criteria voldoet, wordt alsnog de grootste beschikbare contour geselecteerd (fallback-strategie).
 
 ### Resultaten
-1. ![image](https://github.com/user-attachments/assets/86aded15-63aa-423b-b2fc-73c0f5bfe6f7)
-2. ![image](https://github.com/user-attachments/assets/2e89b8a2-1dfd-48e6-9db6-8d6001be14f1)
-3. ![image](https://github.com/user-attachments/assets/06e51e7a-42cf-4e2a-8145-5e64976fa0ad)
-4. ![image](https://github.com/user-attachments/assets/f407626e-6fda-4cf2-9d18-47bec6684f09)
----
+1. ![image](https://github.com/user-attachments/assets/de58ce36-c0a8-43d5-9453-e709e38b75c2)
+2. ![image](https://github.com/user-attachments/assets/0d804877-c899-4a98-bc36-4fecca219dfa)
+3. ![image](https://github.com/user-attachments/assets/9f60774e-4ef7-4b17-8dee-dde3585efe69)
+4. ![image](https://github.com/user-attachments/assets/7716386d-eb2a-4af0-a5b8-501fe19dfa56)
 
-### 12. Contourdetectie en visualisatie
-In deze laatste stap worden de contouren van het geïsoleerde cijfer gedetecteerd en gevisualiseerd. Deze contouren vormen de basis voor het GNN waarbij cijferstructuren als graaf kunnen worden gemodelleerd.
+***
 
+### 13. Contourdetectie en Visualisatie
+In de laatste stap worden de contouren van het uiteindelijke geïsoleerde cijfer gedetecteerd en gevisualiseerd.
+Methode:
+- De contouren worden opnieuw gevonden en over het cijferbeeld heen getekend.
+
+Visualisatie van contouren maakt een snelle controle mogelijk van de kwaliteit van de extractie. De contourinformatie wordt later gebruikt als basis voor structurele analyses zoals grafen, waarbij cijfers worden gemodelleerd als knoop- en lijnstructuren (GNN-input).
 
 ### Resultaten
-1.![image](https://github.com/user-attachments/assets/e6177d7c-54e8-4d43-9ba9-8d16cd86979c)
-2.![image](https://github.com/user-attachments/assets/4a28f82f-49f1-4d09-ba0d-afac2b976aea)
-3.![image](https://github.com/user-attachments/assets/edeb02c7-1b02-435c-909d-e691e60b0d0b)
-4.![image](https://github.com/user-attachments/assets/3ec1c58c-2581-4b0d-8751-80b2d566d9f8)
+1. ![image](https://github.com/user-attachments/assets/1f2e6bb0-66c6-4c1d-bc6e-2f269c77df15)
+2. ![image](https://github.com/user-attachments/assets/d793bc41-9e5b-414f-8530-6947f7a6e12e)
+3. ![image](https://github.com/user-attachments/assets/ed774824-1d49-49dc-a428-f2838c4015b1)
+4. ![image](https://github.com/user-attachments/assets/18553cec-71e4-41af-8a5c-6024c8b57579)
 
-## Samengevat
-Het uit eindelijke resultaat is een binair beeld, waarbij de cijfers zijn gesegmenteerd en de contouren zijn omlijnd. 
-
-### Meter 1
-![image](https://github.com/user-attachments/assets/532fcc05-9af1-4399-a34a-91fef2b3c3d4)
-![image](https://github.com/user-attachments/assets/e6177d7c-54e8-4d43-9ba9-8d16cd86979c)
-### Meter 2
-![image](https://github.com/user-attachments/assets/f9e4a5d8-aa49-4ef7-889d-d24f336afcaf)
-![image](https://github.com/user-attachments/assets/4a28f82f-49f1-4d09-ba0d-afac2b976aea)
-### Meter 3
-![image](https://github.com/user-attachments/assets/5e4d16cd-cc31-4e5b-9379-8f124951a02d)
-![image](https://github.com/user-attachments/assets/edeb02c7-1b02-435c-909d-e691e60b0d0b)
-### Meter 3
-![image](https://github.com/user-attachments/assets/a2dc002a-eed5-4fa6-b0f6-f0ac07c71388)
-![image](https://github.com/user-attachments/assets/3ec1c58c-2581-4b0d-8751-80b2d566d9f8)
