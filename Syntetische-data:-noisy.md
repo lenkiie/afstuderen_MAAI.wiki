@@ -7,17 +7,16 @@ In tegenstelling tot de gebruikelijke inzet van augmentatie als methode om overf
 ## Visualisatie van individuele transformaties
 Om het effect van de verschillende augmentatietechnieken inzichtelijk te maken, zijn vijf willekeurige cijfers geselecteerd uit de dataset. Op elk van deze cijfers is afzonderlijk één specifieke augmentatie toegepast. De transformatieparameters zijn daarbij telkens willekeurig gekozen binnen het ingestelde bereik, zodat zichtbaar wordt hoe elk type vervorming het cijfer beïnvloedt.
 
-![image](https://github.com/user-attachments/assets/ce898f9d-d083-49c7-8d94-95592e2347a7)
-![image](https://github.com/user-attachments/assets/74624b13-5558-4bb5-a80a-1e2b131099e5)
+![image](https://github.com/user-attachments/assets/b1aab829-30bc-4560-b78c-df4bcc671dcd)
+![image](https://github.com/user-attachments/assets/3010fdd9-08ec-4b80-9817-c0d8fb5c120a)
 
 
 ## Combinatie van transformaties
 Daarnaast is een aanvullend experiment uitgevoerd met combinaties van augmentaties. Twintig willekeurige cijfers zijn hierbij meerdere keren geaugmenteerd met verschillende transformaties die gelijktijdig toegepast worden. Zo ontstaat een variatie die sterk lijkt op de onvoorspelbare omstandigheden waarin meters in de praktijk worden afgelezen, zoals variërende camerahoeken, scheve montage of displayvervorming.
-![image](https://github.com/user-attachments/assets/d4a578ef-ff8c-4980-88d1-60b6146af43b)
-![image](https://github.com/user-attachments/assets/7c1bd2c7-d214-4738-8d2e-bf6ec1306a35)
-![image](https://github.com/user-attachments/assets/07be65f0-941e-4af4-bee4-ebf7089e9266)
-![image](https://github.com/user-attachments/assets/98a843a2-25d9-469e-bc30-4d5e968a0554)
-
+![image](https://github.com/user-attachments/assets/72751018-a22c-4e1d-87b7-615e06543cda)
+![image](https://github.com/user-attachments/assets/8a20de9e-6665-4e1e-90af-3e804bb5aff2)
+![image](https://github.com/user-attachments/assets/86f5733f-e36b-4a8d-a671-64ab52c75401)
+![image](https://github.com/user-attachments/assets/34f0d451-8de7-41e6-bdce-d49bab888c5c)
 
 
 In de augmentatiepipeline worden A.Perspective en A.ElasticTransform gecombineerd via A.OneOf(..., p=0.5), zodat bij elke afbeelding met 50% kans slechts één van deze vervormingen wordt toegepast. Deze keuze voorkomt dat beide vervormingen tegelijk optreden, wat zou kunnen leiden tot onnatuurlijke of te extreme vervormingen van het cijfer. A.Perspective simuleert vervorming door projectie op een cilindrisch oppervlak (zoals bij een draaiende meterrol), terwijl A.ElasticTransform lokale onregelmatigheden nabootst die ontstaan door displaykromming of fouten in binaire segmentatie. Door deze technieken af te wisselen, blijft de augmentatie realistisch en sluit deze beter aan bij variatie in industriële omstandigheden.
