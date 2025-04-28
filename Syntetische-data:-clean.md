@@ -20,11 +20,19 @@ In dit onderzoek wordt een synthetische dataset van cijfers samengesteld op basi
 De gekozen fonts zijn overzichtelijk weergegeven in Tabel 1, samen met voorbeeldcijfers en een korte toelichting per stijl. Deze selectie vormt de basis voor het genereren van synthetische data voor training van zowel het classificatie- als reconstructiemodel.
 
 
-![image](https://github.com/user-attachments/assets/7072833b-dc4d-43b7-ac85-fbda5483e2c6)
+![image](https://github.com/user-attachments/assets/e1e2d473-81e3-4630-a7be-ec06b469432f)
 
-https://learn.microsoft.com/en-us/typography/font-list/walbaum
+Om de dataset meer variatie te geven is er voor elke font 7 verschillende diktes toe gepast: very_thin, thin, slightly_thin, normal, slightly_thick, thick en very_thick. Dit sluit ook aan op de verwachte input die het CNN kan verwachten. Door de segmentatie van de cijfers, verschillende uitgevoerde operaties en verschillende omstandigheden, kunnen de cijfers in dikte verschillen. Om het CNN robuust te maken tegen deze variatie en de dataset uit te breiden zijn dus deze verschillende diktes toegevoegd in de clean dataset. Ook voor het GNN kan dit helpen zodat als hij een dun contour krijgt, ook weet hoe deze op de juiste manier gereconstrueerd kan worden.
 
-Om de dataset meer variatie te geven is er voor elke font 5 verschillende diktes toe gepast: medium, normaal, dik, dun en extra dun. Dit sluit ook aan op de verwachte input die het CNN kan verwachten. Door de segmentatie van de cijfers, verschillende uitgevoerde operaties en verschillende omstandigheden, kunnen de cijfers in dikte verschillen. Om het CNN robuust te maken tegen deze variatie en de dataset uit te breiden zijn dus deze verschillende diktes toegevoegd in de clean dataset. Ook voor het GNN kan dit helpen zodat als hij een dun contour krijgt, ook weet hoe deze op de juiste manier gereconstrueerd kan worden.
+Om deze diktevariaties te simuleren, worden morfologische operaties toegepast:
+- Erosie (erode): maakt vormen dunner door randen weg te "slijten".
+- Dilatatie (dilate): maakt vormen dikker door randen uit te breiden.
+- Geen bewerking (none): laat de afbeelding ongewijzigd ("normal").
+![image](https://github.com/user-attachments/assets/22cbb567-edec-43ea-a00c-407e4aae7745)
 
+De keuze voor verschillende kernelvormen (vierkant, horizontaal, verticaal) zorgt ervoor dat zowel symmetrische als richtingafhankelijke vervormingen gesimuleerd worden. Dit versterkt de generaliseerbaarheid van de modellen door ze te trainen op variatie in zowel hoogte als breedte van de cijfers.
 
-![image](https://github.com/user-attachments/assets/c53abacc-66c5-4e77-ba12-f2ee9932cb3f)
+Hiermee wordt variatie binnen elk font en elk cijferbeeld verkregen, zonder de inhoud (de vorm van het cijfer) te veranderen.
+
+![image](https://github.com/user-attachments/assets/be23f594-865e-41dd-a157-11b1aa4f5a3b)
+
