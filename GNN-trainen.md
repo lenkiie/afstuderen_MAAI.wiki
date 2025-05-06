@@ -1,19 +1,31 @@
-![image](https://github.com/user-attachments/assets/d1460f2c-5e3a-40f3-b5e5-e52cc8dde9fe)
 
-![image](https://github.com/user-attachments/assets/8de9ec74-b461-4f7a-b87e-9cc617e55b28)
+![image](https://github.com/user-attachments/assets/8a499c11-8ba9-427f-b209-495b4446a5e1)
+![image](https://github.com/user-attachments/assets/6b41ef5d-3002-4b1d-90d4-290889e895dd)
 
-**Beste threshold: 0.884, met F1-score: 0.9895**
-![image](https://github.com/user-attachments/assets/4a23b629-a356-4d87-9343-5bc5544fb760)
+## reconstructies:
+![image](https://github.com/user-attachments/assets/0ff0d46c-dab1-4762-a67b-8f7c87ab609e)
 
+***
 
+![image](https://github.com/user-attachments/assets/f805ada1-c352-45a1-91dd-3ed5a0ee9eb2)
 
-![image](https://github.com/user-attachments/assets/c3ec7180-dca2-49e7-9896-7b0394e87daf)
+***
+
+![image](https://github.com/user-attachments/assets/4c00ca7f-4342-4bcf-a4e3-c245a4d4f113)
+
+***
+
 
 # Denoising GAE:
-**corruption_ratio=0.5 bij trainen**
-![image](https://github.com/user-attachments/assets/4b51a439-7738-4bc6-8d7c-407a13583ef2)
-![image](https://github.com/user-attachments/assets/aeb86874-a62f-4bca-a579-da1f2392e6fe)
-**Beste threshold: 0.925, met F1-score: 0.9847**
-![image](https://github.com/user-attachments/assets/0f53798a-db16-4ccf-9a61-2612815ab6f6)
+![image](https://github.com/user-attachments/assets/00bb53b3-2eef-4afb-bc5c-743f460c9dae)
+![image](https://github.com/user-attachments/assets/dedcbe61-6986-4b4b-8b51-019ee07da671)
 
-![image](https://github.com/user-attachments/assets/1fc16ab2-05c0-42d7-8cf2-dc78a41b1f29)
+## Reconstructies
+![image](https://github.com/user-attachments/assets/cc2470aa-0c64-4bfa-acfc-ed6150a50c1c)
+
+***
+![image](https://github.com/user-attachments/assets/95d106f2-bf03-45a7-a83a-c1a72a8913fa)
+
+***
+
+![image](https://github.com/user-attachments/assets/293d5c9a-c527-4cc5-a6d3-65e7acbaee6f)
