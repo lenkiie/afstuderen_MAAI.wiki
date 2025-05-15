@@ -52,7 +52,7 @@ Het detectie model is het Yolo11nano model. Het model is getraind via Ultralitic
                             note = { visited on 2025-04-03 },
                             }\n
 
-[3] https://docs.ultralytics.com/yolov5/tutorials/tips_for_best_training_results/?utm_source=chatgpt.com\n
+[3] https://docs.ultralytics.com/yolov5/tutorials/tips_for_best_training_results/
 
 [4] @misc{
                             wired-3-pole-mcb_dataset,
