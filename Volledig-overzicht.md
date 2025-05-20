@@ -41,4 +41,24 @@ Starten met het detectie model:
 * wat is goed start punt voor CNN? Simpel CNN voor mnist dataset
 * CNN trainen. 
 
+# week 9 (18)
+* Verkennen GNN. Hoe werkt het en wat zijn de vereiste.
+* Graafstructuur opstellen. 
+
+# week 9 (19)
+* Veel problemen met GNN. 
+* Blijven proberen, meerdere keren opnieuw begonnen.
+
+
+# week 10 (20)
+* Trainen GNN. 
+
+# week 11 (21)
+* Hyperparameter tuning afmaken
+* Schrijven van scriptie.......
+* Code opschonen
+* Logbook bijwerken.
+
+
+
 
